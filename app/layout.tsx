@@ -11,6 +11,7 @@ import { themes } from "@/config/themes";
 import { enabledLegalPages, visibleCorePages } from "@/content/registry";
 import { fontFaceCss } from "@/lib/fonts";
 import { rootMetadata } from "@/lib/seo";
+import { ManualAdsterra } from "@/components/integrations/manual-adsterra";
 import "./globals.css";
 
 export const metadata = rootMetadata();
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <a href="#main-content" className="skip-link">Skip to content</a>
         <SiteHeader links={navLinks} />
         <div id="main-content">{children}</div>
+        <ManualAdsterra />
         {fixed && fixedSkin === "arcade-play" ? null : <SiteFooter coreLinks={navLinks} legalLinks={legalLinks} />}
         <Script id="adsterra-social-bar" strategy="afterInteractive" data-cfasync="false" src="https://bauval.org/14/c42b42a0e5f90890c1da51e4d0a9298a" />
       </body>
